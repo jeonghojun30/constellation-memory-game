@@ -1114,34 +1114,6 @@ function drawScene(targetCtx, cw, ch, isExport) {
 
   targetCtx.restore(); // end park boundary clip
 
-  // Bold Black Park Boundary Line (matching reference!)
-  polyPath(D.boundary);
-  targetCtx.strokeStyle = "#111827";
-  targetCtx.lineWidth = Math.max(1.8, 1.7 * sc);
-  targetCtx.stroke();
-
-  // R1 ground-visible portion uses the current B1 plan limit. The buried alignment is omitted.
-  targetCtx.save();
-  const ramp = R1_SURFACE;
-  polyPath(ramp.rampB1);
-  targetCtx.fillStyle = "#f1f2ef";
-  targetCtx.fill();
-  targetCtx.strokeStyle = "#303a39";
-  targetCtx.lineWidth = Math.max(.95, .8 * sc);
-  targetCtx.stroke();
-  targetCtx.strokeStyle = "#6a7371";
-  targetCtx.lineWidth = Math.max(.65, .42 * sc);
-  targetCtx.setLineDash([2.9 * sc, 2.3 * sc]);
-  strokePolyLine(ramp.rampB1Arrow);
-  targetCtx.setLineDash([]);
-  targetCtx.strokeStyle = "#f1f2ef";
-  targetCtx.lineWidth = Math.max(2.2, 1.35 * sc);
-  strokePolyLine(ramp.rampB1Break);
-  targetCtx.strokeStyle = "#303a39";
-  targetCtx.lineWidth = Math.max(.9, .72 * sc);
-  strokePolyLine(ramp.rampB1Break);
-  targetCtx.restore();
-
   // 10. SECTION CUT LINES A-A' & B-B' (Synced 1:1 with hyochang_architectural_sections.html!)
   if (ui.showSec) {
     const drawCutLine = (p0, p1, lbl0, lbl1) => {
@@ -1201,33 +1173,6 @@ function drawScene(targetCtx, cw, ch, isExport) {
 
   targetCtx.restore(); // end rectangular drawing crop
 
-  // 12. NORTH ARROW (Top-Right) & ALTERNATING B/W CAD SCALE BAR (Bottom-Left)
-  {
-    // Top-right North Arrow
-    const nx = cw - 48, ny = 52;
-    targetCtx.save();
-    targetCtx.beginPath();
-    targetCtx.moveTo(nx, ny - 16); targetCtx.lineTo(nx - 5, ny + 4); targetCtx.lineTo(nx, ny); targetCtx.lineTo(nx + 5, ny + 4);
-    targetCtx.closePath(); targetCtx.fillStyle = "#111827"; targetCtx.fill();
-    targetCtx.font = "800 10px Pretendard, sans-serif"; targetCtx.textAlign = "center"; targetCtx.fillStyle = "#111827";
-    targetCtx.fillText("N", nx, ny - 22);
-
-    // Bottom-left alternating B/W CAD scale bar (0 - 25 - 50 - 100m)
-    const sbX0 = 38, sbY = ch - 36, sbH = 6;
-    const segs = [[0, 25, true], [25, 50, false], [50, 100, true]];
-    for (const [m0, m1, isBlack] of segs) {
-      const xA = sbX0 + m0 * sc, xB = sbX0 + m1 * sc;
-      targetCtx.fillStyle = isBlack ? "#111827" : "#ffffff";
-      targetCtx.fillRect(xA, sbY, xB - xA, sbH);
-      targetCtx.strokeStyle = "#111827"; targetCtx.lineWidth = 1.0;
-      targetCtx.strokeRect(xA, sbY, xB - xA, sbH);
-    }
-    targetCtx.font = "700 9.5px Pretendard, sans-serif"; targetCtx.fillStyle = "#111827"; targetCtx.textAlign = "center";
-    for (const [m, lbl] of [[0, "0"], [25, "25"], [50, "50"], [100, "100 m"]]) {
-      targetCtx.fillText(lbl, sbX0 + m * sc, sbY + 18);
-    }
-    targetCtx.restore();
-  }
 }
 
 function render() {
